@@ -1,0 +1,35 @@
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Add Employee</h2>
+
+  <label for="name">Name</label>
+  <input id="name" formControlName="name" type="text" placeholder="Enter full name" />
+  <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error-message">
+    Name is required.
+  </div>
+
+  <label for="role">Role</label>
+  <input id="role" formControlName="role" type="text" placeholder="Enter role" />
+  <div *ngIf="form.get('role')?.invalid && form.get('role')?.touched" class="error-message">
+    Role is required.
+  </div>
+
+  <label for="department">Department</label>
+  <input id="department" formControlName="department" type="text" placeholder="Enter department" />
+  <div *ngIf="form.get('department')?.invalid && form.get('department')?.touched" class="error-message">
+    Department is required.
+  </div>
+
+  <label for="performanceScore">Performance Score</label>
+  <input id="performanceScore" formControlName="performanceScore" type="number" min="0" max="100" />
+  <div *ngIf="form.get('performanceScore')?.invalid && form.get('performanceScore')?.touched" class="error-message">
+    Score must be between 0 and 100.
+  </div>
+
+ <div class="button-group">
+  <button type="submit" class="left-btn" [disabled]="submitting">
+    {{ submitting ? 'Submitting...' : 'Add Employee' }}
+  </button>
+  <button type="button" class="right-btn cancel-btn" (click)="cancel()">Cancel</button>
+</div>
+</form>

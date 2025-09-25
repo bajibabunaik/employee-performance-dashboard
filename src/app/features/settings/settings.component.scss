@@ -1,0 +1,112 @@
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f4f9;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.settings-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 300px;
+  text-align: left;
+  transition: background-color 0.3s ease;
+}
+
+.settings-item {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-item label {
+  font-size: 1rem;
+  color: #555;
+}
+.reset-btn {
+  background-color: #4f73a1;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  width: auto;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.reset-btn:hover {
+  background-color: #365a80;
+}
+
+
+.settings-item input[type="checkbox"] {
+  margin-left: 10px;
+}
+
+.settings-item select {
+  padding: 8px;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  outline: none;
+}
+
+.settings-item select:focus {
+  border-color: #4f73a1;
+}
+
+button {
+  background-color: #4f73a1;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #365a80;
+}
+
+body.dark-mode {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .settings-container {
+  background-color: #333;
+  color: white;
+}
+
+body.dark-mode .settings-item label {
+  color: #ccc;
+}
+
+body.dark-mode button {
+  background-color: #575757;
+}
+
+body.dark-mode button:hover {
+  background-color: #3f3f3f;
+}

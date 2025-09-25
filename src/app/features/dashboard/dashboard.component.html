@@ -1,0 +1,38 @@
+<div class="dashboard-container">
+  <div class="toolbar">
+    <button (click)="navigateToAddEmployee()" class="add-employee-btn">
+      Add Employee
+    </button>
+    <button (click)="navigateToReports()" class="reports-btn">Reports</button>
+    <button [class.active]="showSettings" (click)="toggleSettings()">Settings</button>
+  </div>
+
+  <div *ngIf="showSettings" class="settings-panel">
+    <h2>Settings</h2>
+    <app-settings 
+      (chartTypeChange)="onChartTypeChanged($event)" 
+      (darkModeChange)="onDarkModeChanged($event)">
+    </app-settings>
+  </div>
+
+  <h2>Employees</h2>
+  <div class="employee-list">
+    <app-employee-card 
+      *ngFor="let emp of employees" 
+      [employee]="emp" 
+      (click)="viewPerformance(emp)">
+    </app-employee-card>
+  </div>
+
+  <h2>Performance Chart</h2>
+  <div *ngIf="selectedPerformance.length > 0; else noData">
+    <app-perf-chart 
+      [data]="selectedPerformance" 
+      [chartType]="chartType">
+    </app-perf-chart>
+  </div>
+
+  <ng-template #noData>
+    <p>Select an employee to view performance data.</p>
+  </ng-template>
+</div>

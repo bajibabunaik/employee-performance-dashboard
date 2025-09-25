@@ -1,0 +1,18 @@
+<div class="settings-item">
+  <label>
+    <input type="checkbox" [(ngModel)]="darkMode" (change)="toggleDarkMode()" />
+    Enable Dark Mode
+  </label>
+</div>
+
+<div class="settings-item">
+  <label for="chartType">Default Chart Type:</label>
+  <select id="chartType" [(ngModel)]="defaultChartType" (change)="onChartTypeChange()">
+    <option value="bar">Bar</option>
+    <option value="line">Line</option>
+    <option value="pie">Pie</option>
+  </select>
+</div>
+
+<button class="reset-btn" (click)="resetData()">Reset Data</button>
+
